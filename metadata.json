@@ -1,6 +1,9 @@
 {
   "name": "Coca-Cola Concept Experience",
-  "description": "A high-converting, modern web experience concept for Coca-Cola featuring AI-generated dynamic campaigns and fluid animations.",
-  "requestFramePermissions": [],
+  "description": "A high-converting, modern web experience concept for Coca-Cola featuring AI-generated dynamic campaigns and fluid animations. Built for 2026.",
+  "requestFramePermissions": [
+    "microphone",
+    "geolocation"
+  ],
   "majorCapabilities": []
 }

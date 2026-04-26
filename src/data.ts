@@ -1,39 +1,67 @@
-export const products = [
+export interface Product {
+    id: number;
+    name: string;
+    tagline: string;
+    price: string;
+    type: string;
+}
+
+export const products: Product[] = [
   {
     id: 1,
     name: "Coca-Cola Classic",
-    tagline: "Original Taste",
+    tagline: "The Original Magic",
     price: "$1.99",
-    bgColor: "bg-[#F40009]",
-    textColor: "text-white",
-    shadow: "shadow-red-500/50"
+    type: "Classic"
   },
   {
     id: 2,
     name: "Coca-Cola Zero Sugar",
     tagline: "Zero Sugar, Real Taste",
     price: "$1.99",
-    bgColor: "bg-black",
-    textColor: "text-white",
-    shadow: "shadow-gray-900/50"
+    type: "Zero"
   },
   {
     id: 3,
-    name: "Sprite",
-    tagline: "Clear, Crisp Lemon-Lime",
-    price: "$1.89",
-    bgColor: "bg-[#008B47]",
-    textColor: "text-white",
-    shadow: "shadow-green-500/50"
+    name: "Diet Coke",
+    tagline: "Just For The Taste Of It",
+    price: "$1.99",
+    type: "Diet"
   },
   {
     id: 4,
-    name: "Fanta Orange",
-    tagline: "Bright, Bubbly, Refreshing",
+    name: "Coca-Cola Cherry",
+    tagline: "A Cherry Twist",
+    price: "$2.09",
+    type: "Cherry"
+  },
+  {
+    id: 5,
+    name: "Coca-Cola Vanilla",
+    tagline: "Smooth Vanilla Finish",
+    price: "$2.09",
+    type: "Vanilla"
+  },
+  {
+    id: 6,
+    name: "Sprite",
+    tagline: "Clear, Crisp Lemon",
     price: "$1.89",
-    bgColor: "bg-[#F7941E]",
-    textColor: "text-white",
-    shadow: "shadow-orange-500/50"
+    type: "Sprite"
+  },
+  {
+    id: 7,
+    name: "Fanta Orange",
+    tagline: "Bright & Bubbly",
+    price: "$1.89",
+    type: "Fanta"
+  },
+  {
+    id: 8,
+    name: "Barq's Root Beer",
+    tagline: "It's Good",
+    price: "$1.89",
+    type: "Barqs"
   }
 ];
 

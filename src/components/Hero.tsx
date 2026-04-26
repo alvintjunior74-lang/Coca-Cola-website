@@ -1,7 +1,17 @@
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
+import { useStore } from "../context/StoreContext";
 
 export function Hero() {
+  const { setCartOpen } = useStore();
+
+  const scrollToProducts = () => {
+    const productsEl = document.getElementById('products');
+    if(productsEl) {
+      productsEl.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <section className="relative h-screen w-full bg-[#F40009] overflow-hidden flex items-center justify-center select-none pt-20">
       <div className="absolute -left-16 top-1/2 -translate-y-1/2 opacity-20 pointer-events-none hidden lg:block">
@@ -17,7 +27,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            <div className="mb-4 inline-block px-3 py-1 bg-black text-white text-[10px] font-bold uppercase tracking-widest w-fit rounded-sm shadow-md">Summer Edition 2024</div>
+            <div className="mb-4 inline-block px-3 py-1 bg-black text-white text-[10px] font-bold uppercase tracking-widest w-fit rounded-sm shadow-md">2026 Edition</div>
             <h2 className="text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[0.85] mb-8 uppercase text-white drop-shadow-sm">
               OPEN<br/>HAPPINESS
             </h2>
@@ -29,7 +39,7 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
             className="text-lg leading-relaxed mb-10 text-white/90 max-w-md mx-auto md:mx-0 font-medium"
           >
-            Experience the refreshing taste that has sparked magic for generations. Crisp, cold, and classic.
+            Experience the refreshing taste that has sparked magic for generations. The classic, reborn for 2026.
           </motion.p>
 
           <motion.div 
@@ -38,10 +48,10 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
             className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 justify-center md:justify-start"
           >
-            <button className="bg-white text-[#F40009] px-10 py-5 rounded-full font-black uppercase text-sm tracking-widest shadow-2xl hover:scale-105 active:scale-95 transition-transform flex items-center justify-center space-x-2">
-              <span>Buy Now</span>
+            <button onClick={() => setCartOpen(true)} className="bg-white text-[#F40009] px-10 py-5 rounded-full font-black uppercase text-sm tracking-widest shadow-2xl hover:scale-105 active:scale-95 transition-transform flex items-center justify-center space-x-2">
+              <span>View Cart</span>
             </button>
-            <button className="border border-white/40 text-white px-10 py-5 rounded-full font-black uppercase text-sm tracking-widest hover:bg-white/10 transition-colors flex items-center justify-center backdrop-blur-sm">
+            <button onClick={scrollToProducts} className="border border-white/40 text-white px-10 py-5 rounded-full font-black uppercase text-sm tracking-widest hover:bg-white/10 transition-colors flex items-center justify-center backdrop-blur-sm">
               Explore Flavors
             </button>
           </motion.div>

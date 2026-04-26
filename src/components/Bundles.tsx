@@ -1,8 +1,26 @@
 import { motion } from "motion/react";
 import { bundles } from "../data";
 import { Smartphone, Zap } from "lucide-react";
+import { useState } from "react";
+import { useStore } from "../context/StoreContext";
 
 export function Bundles() {
+  const [isProcessing, setIsProcessing] = useState<number | null>(null);
+  const { user, setSignInOpen } = useStore();
+
+  const handleCheckout = (bundleId: number) => {
+    if(!user) {
+      setSignInOpen(true);
+      return;
+    }
+    
+    setIsProcessing(bundleId);
+    setTimeout(() => {
+      alert("Bundle Mock M-Pesa Checkout Initiated! Thanks for testing.");
+      setIsProcessing(null);
+    }, 1500);
+  }
+
   return (
     <section className="py-24 bg-[#F40009] text-white relative border-t border-white/10 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 md:px-12 relative z-10">
@@ -28,7 +46,7 @@ export function Bundles() {
               initial={{ opacity: 0, x: index === 0 ? -30 : 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="bg-white/10 backdrop-blur-md border border-white/20 p-8 rounded-3xl hover:bg-white/20 transition-all group"
+              className="bg-white/10 backdrop-blur-md border border-white/20 p-8 rounded-3xl hover:bg-white/20 transition-all group hover:scale-[1.01]"
             >
               <div className="flex justify-between items-start mb-8">
                 <div>
@@ -42,9 +60,13 @@ export function Bundles() {
               </div>
 
               <div className="pt-6 border-t border-white/20">
-                <button className="w-full relative overflow-hidden group-hover:scale-[1.02] bg-[#00A167] text-white font-black uppercase tracking-widest text-sm py-5 rounded-full flex items-center justify-center space-x-2 transition-transform shadow-xl">
+                <button 
+                  onClick={() => handleCheckout(bundle.id)}
+                  disabled={isProcessing === bundle.id}
+                  className="w-full relative overflow-hidden group-hover:scale-[1.02] bg-[#00A167] text-white font-black uppercase tracking-widest text-sm py-5 rounded-full flex items-center justify-center space-x-2 transition-all shadow-xl hover:bg-[#008f5a] disabled:opacity-70 disabled:hover:scale-100"
+                >
                   <Smartphone className="w-5 h-5 z-10" />
-                  <span className="z-10 relative">Pay with M-Pesa</span>
+                  <span className="z-10 relative">{isProcessing === bundle.id ? "Processing..." : "Pay with M-Pesa"}</span>
                   <div className="absolute inset-0 bg-white/20 transform -translate-x-full group-hover:animate-[shimmer_1s_forwards]"></div>
                 </button>
               </div>

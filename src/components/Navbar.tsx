@@ -1,7 +1,10 @@
 import { ShoppingBag, Search, User, Menu } from "lucide-react";
 import { motion } from "motion/react";
+import { useStore } from "../context/StoreContext";
 
 export function Navbar() {
+  const { cart, setSignInOpen, setCartOpen, user } = useStore();
+
   return (
     <motion.nav 
       initial={{ y: -100 }}
@@ -12,8 +15,8 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto w-full flex justify-between items-center">
         {/* Mobile Menu */}
         <div className="flex md:hidden items-center">
-          <button className="text-white hover:opacity-70 transition-colors p-2">
-            <Menu size={24} />
+          <button className="text-white hover:opacity-70 transition-colors p-2 text-xl font-black tracking-widest pl-0">
+            MENU
           </button>
         </div>
 
@@ -37,22 +40,31 @@ export function Navbar() {
         {/* Icons & Sign In */}
         <div className="flex items-center space-x-4 md:space-x-8">
           <div className="hidden sm:flex items-center space-x-4">
-            <button className="text-white hover:opacity-70 transition-opacity p-2">
+            <button className="text-white hover:opacity-70 transition-opacity p-2 hidden">
               <Search size={18} />
             </button>
-            <button className="text-white hover:opacity-70 transition-opacity p-2">
+            <button onClick={() => setSignInOpen(true)} className="text-white hover:opacity-70 transition-opacity p-2">
               <User size={18} />
             </button>
-            <button className="text-white hover:opacity-70 transition-opacity p-2 relative">
+            <button onClick={() => setCartOpen(true)} className="text-white hover:opacity-70 transition-opacity p-2 relative">
               <ShoppingBag size={18} />
-              <span className="absolute top-0 right-0 inline-flex items-center justify-center px-1 py-0.5 text-[8px] font-bold leading-none text-[#F40009] transform translate-x-1/4 -translate-y-1/4 bg-white rounded-full">
-                2
-              </span>
+              {cart.length > 0 && (
+                <span className="absolute top-0 right-0 inline-flex items-center justify-center px-1.5 py-0.5 text-[8px] font-bold leading-none text-[#F40009] transform translate-x-1/4 -translate-y-1/4 bg-white rounded-full">
+                  {cart.length}
+                </span>
+              )}
             </button>
           </div>
-          <div className="px-4 py-2 border border-white rounded-full text-[10px] font-bold uppercase tracking-widest cursor-pointer hover:bg-white hover:text-[#F40009] transition-colors">
-            Sign In
-          </div>
+          
+          {user ? (
+            <div className="px-4 py-2 border border-white rounded-full text-[10px] font-bold uppercase tracking-widest text-[#F40009] bg-white hidden sm:block">
+              {user.name}
+            </div>
+          ) : (
+            <div onClick={() => setSignInOpen(true)} className="px-4 py-2 border border-white rounded-full text-[10px] font-bold uppercase tracking-widest cursor-pointer hover:bg-white hover:text-[#F40009] transition-colors">
+              Sign In
+            </div>
+          )}
         </div>
       </div>
     </motion.nav>
